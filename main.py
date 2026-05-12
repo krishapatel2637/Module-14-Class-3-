@@ -1,0 +1,20 @@
+import sqlite3
+import pandas as p
+database = 'database.sqlite'
+c = sqlite3.connect(database)
+print("Data opened successfully!!!!")
+tables = p.read_sql("""select * from sqlite_master where type = 'table';""", c)
+print(tables)
+print("Match table opened successfully!!!!")
+matches = p.read_sql("""select * from Match;""", c)
+print(matches)
+unique = p.read_sql("""select distinct Man_of_the_Match from Match;""", c)
+print(unique)
+players = p.read_sql("""select * from Player order by DOB;""", c)
+print(players)
+winner = p.read_sql("""select count(*) from Match where Match_Winner == 7;""", c)
+print(winner)
+new = p.read_sql("""select * from Extra_Runs;""", c)
+print(new)
+extra = p.read_sql("""select sum(Extra_Runs) from Extra_Runs;""", c)
+print(extra)

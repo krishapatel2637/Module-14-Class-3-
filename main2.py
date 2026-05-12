@@ -1,0 +1,21 @@
+import sqlite3
+import pandas as p
+database = 'database.sqlite'
+c = sqlite3.connect(database)
+print("Data opened successfully!!!!")
+tables = p.read_sql("""select * from sqlite_master where type = 'table';""", c)
+print(tables)
+matches = p.read_sql("""select * from Match;""", c)
+print(matches)
+avg = p.read_sql("""select avg(Match_Id) from Match where Match_Winner==7;""", c)
+print(avg)
+players = p.read_sql("""select * from Player;""", c)
+print(players)
+country = p.read_sql("""select Country_Name, count(Player_Id) from Player group by Country_Name;""", c)
+print(country)
+read = p.read_sql("""select name from pragma_table_info('Match')""",c)
+print(read)
+venue = p.read_sql("""select count(distinct Venue_Id) from Match where Season_Id == 9;""",c)
+print(venue)
+all = p.read_sql("""select min(Win_Margin), max(Win_Margin), avg(Win_Margin), count(distinct Man_of_the_Match) from Match;""", c)
+print(all)
